@@ -144,6 +144,7 @@ public sealed class PublicizeAssemblies : Task
             ITaskItem newReference = new TaskItem(outputAssemblyPath);
             reference.CopyMetadataTo(newReference);
             reference.SetMetadata("Publicized", bool.TrueString);
+            reference.SetMetadata("HintPath", outputAssemblyPath);
             referencePathsToAdd.Add(newReference);
             scopedLogger.Info("Assembly processing finished");
         }
